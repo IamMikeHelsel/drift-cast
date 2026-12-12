@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {REPOSITORY, REPOSITORY_URL, MAX_PAGES, PAGE_SIZE, issueLink, classifyStatus, normalizeIssue, selectIssues, fetchIssues, renderIssue} from '../board.mjs';
+import {REPOSITORY, REPOSITORY_URL, MAX_PAGES, PAGE_SIZE, issueLink, classifyStatus, normalizeIssue, selectIssues, fetchIssues, renderIssue, mountBoard} from '../board.mjs';
 
 const raw = (number = 1, extra = {}) => ({number, html_url: `${REPOSITORY_URL}/issues/${number}`,
   title: 'A synthetic test request', labels: [{name: 'type:feature'}, {name: 'status:new'}],
@@ -40,6 +40,8 @@ test('issue links allow only this exact repository and matching positive safe in
 class FakeElement {
   constructor(tag) { this.tagName = tag; this.children = []; this.dataset = {}; this.attributes = {}; }
   append(...nodes) { this.children.push(...nodes); }
+  replaceChildren(...nodes) { this.children = nodes; }
+  addEventListener(name, callback) { this[name] = callback; }
   setAttribute(key, value) { this.attributes[key] = value; }
   set innerHTML(_) { throw new Error('Unsafe HTML sink'); }
 }
@@ -122,4 +124,54 @@ test('unknown status labels cannot silently qualify delivery', () => {
   assert.equal(classifyStatus(['status:shipped', 'status:unknown'], 'closed'), 'closed');
   assert.equal(classifyStatus(['status:planned', 'status:unknown'], 'open'), 'unassigned');
   assert.equal(classifyStatus(['status:unknown'], 'open'), 'unassigned');
+});
+
+test('public questions, private support and sponsorship have distinct destinations', async () => {
+  for (const path of ['index.html', 'README.md', 'SUPPORT.md']) {
+    const page = await readFile(new URL('../' + path, import.meta.url), 'utf8');
+    const links = [...page.matchAll(/(?:href="|\]\()([^")]+)/g)].map(match => match[1]);
+    for (const url of [
+      REPOSITORY_URL + '/issues/new?template=feature-request.yml',
+      REPOSITORY_URL + '/issues/new?template=bug-report.yml',
+      REPOSITORY_URL + '/discussions',
+      'https://drift.lab44.dev/privacy',
+      'mailto:mike@lab44.dev?subject=Sponsor%20drift',
+    ]) assert.ok(links.includes(url), path + ' missing ' + url);
+    assert.match(page, /original (?:GitHub )?issue/i);
+  }
+});
+
+test('a true empty board offers bugs and features, distinct from unavailable and filtered results', async t => {
+  const nodes = new Map();
+  const getElementById = id => {
+    if (!nodes.has(id)) nodes.set(id, new FakeElement('div'));
+    return nodes.get(id);
+  };
+  const forms = [
+    {ok: false, status: 403},
+    response([raw(1, {pull_request: {}})]),
+    response([raw(2, {labels: ['type:bug'], reactions: {'+1': 4, heart: 9}}), raw(3)]),
+  ];
+  t.mock.method(globalThis, 'fetch', async () => forms.shift());
+  await mountBoard({...fakeDocument, getElementById});
+  const title = getElementById('empty-title');
+  const empty = getElementById('empty-state');
+  assert.equal(empty.hidden, false);
+  assert.match(title.textContent, /temporarily unavailable/);
+  await getElementById('refresh').click();
+  assert.equal(empty.hidden, false);
+  assert.match(title.textContent, /feature requests or bug reports/);
+  assert.match(getElementById('empty-copy').textContent, /suggest a feature or report a bug/i);
+  await getElementById('refresh').click();
+  assert.equal(empty.hidden, true);
+  const cards = getElementById('issue-list').children;
+  assert.equal(cards.length, 2);
+  const vote = cards[0].children[1];
+  assert.equal(vote.href, REPOSITORY_URL + '/issues/2');
+  assert.equal(vote.children[0].textContent, '👍 4');
+  const search = getElementById('search');
+  search.value = 'missing';
+  search.input();
+  assert.equal(empty.hidden, false);
+  assert.match(title.textContent, /No matching requests/);
 });

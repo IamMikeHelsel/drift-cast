@@ -145,8 +145,8 @@ export function mountBoard(document) {
       emptyTitle.textContent = 'Requests are temporarily unavailable';
       emptyCopy.textContent = 'Try Refresh, or use the GitHub link below to read and submit requests.';
     } else if (result.issues.length === 0 && !result.limited) {
-      emptyTitle.textContent = 'No feature requests yet';
-      emptyCopy.textContent = 'Share an idea on GitHub. Requests appear here once labelled type:feature.';
+      emptyTitle.textContent = 'No feature requests or bug reports yet';
+      emptyCopy.textContent = 'Suggest a feature or report a bug using the buttons above.';
     } else {
       emptyTitle.textContent = 'No matching requests in this view';
       emptyCopy.textContent = 'Try another search or status. Older requests may be available on GitHub.';
@@ -173,7 +173,7 @@ export function mountBoard(document) {
   status.addEventListener('change', draw);
   sort.addEventListener('change', draw);
   refresh.addEventListener('click', load);
-  load();
+  return load();
 }
 
 if (typeof document !== 'undefined') mountBoard(document);

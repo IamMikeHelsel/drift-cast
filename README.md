@@ -10,10 +10,12 @@
 | Privacy and support | <https://drift.lab44.dev/privacy> |
 | Report a bug | [Open a bug report](https://github.com/IamMikeHelsel/drift-cast/issues/new?template=bug-report.yml) |
 | Suggest a feature | [Open a feature request](https://github.com/IamMikeHelsel/drift-cast/issues/new?template=feature-request.yml) |
+| Public questions and tips | [GitHub Discussions](https://github.com/IamMikeHelsel/drift-cast/discussions) |
 | Roadmap | [ROADMAP.md](ROADMAP.md) |
 | Feedback board | <https://iammikehelsel.github.io/drift-cast/> |
 | Private help | [SUPPORT.md](SUPPORT.md) or email [mike@lab44.dev](mailto:mike@lab44.dev?subject=drift%20support) |
 | Security issues | [SECURITY.md](SECURITY.md) |
+| Sponsorship | [Email Mike about sponsoring drift](mailto:mike@lab44.dev?subject=Sponsor%20drift) |
 
 ## What drift is for
 
@@ -27,9 +29,9 @@ drift is made by [Lab44](https://www.lab44.dev/). The website explains [why it e
 
 For help with your own library, your account or anything private, email [mike@lab44.dev](mailto:mike@lab44.dev?subject=drift%20support). A real person reads every message. The [privacy and support page](https://drift.lab44.dev/privacy) answers common questions about where your library is stored, importing from another app, audiobooks, downloads, account deletion and accessibility.
 
-If something is broken or missing for everyone, open a [bug report](https://github.com/IamMikeHelsel/drift-cast/issues/new?template=bug-report.yml) or a [feature request](https://github.com/IamMikeHelsel/drift-cast/issues/new?template=feature-request.yml) here. Add a 👍 to the first post of an existing request when it describes your need. Votes help set priorities. They don't guarantee a feature or a date.
+If something is broken or missing for everyone, open a [bug report](https://github.com/IamMikeHelsel/drift-cast/issues/new?template=bug-report.yml) or a [feature request](https://github.com/IamMikeHelsel/drift-cast/issues/new?template=feature-request.yml) here. To vote on an existing request, add 👍 to the original issue. Only reactions on that first post count toward the board total. Votes help set priorities. They don't guarantee a feature or a date.
 
-**Everything posted here is public**, including issue text, comments, names and reactions. Leave out personal information, account details, private feed addresses, recordings and credentials.
+**Everything posted here is public**, including issues, discussions, comments, names and reactions. Leave out personal information, account details, private feed addresses, recordings and credentials.
 
 ## About this repository
 
@@ -38,7 +40,7 @@ This is drift's public home: the roadmap, public bug reports and feature request
 | File | Purpose |
 | --- | --- |
 | [ROADMAP.md](ROADMAP.md) | Public direction, with no promised dates |
-| [SUPPORT.md](SUPPORT.md) | Where to go for private help, bugs and ideas |
+| [SUPPORT.md](SUPPORT.md) | Where to go for private help, public questions, bugs, ideas and sponsorship |
 | [SECURITY.md](SECURITY.md) | How to report a security or privacy problem privately |
 | [ADMIN.md](ADMIN.md) | Maintainer guide: labels, curation and how the board works |
 | [index.html](index.html), [board.mjs](board.mjs), [styles.css](styles.css) | The static feedback board served by GitHub Pages |

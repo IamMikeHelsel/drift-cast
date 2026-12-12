@@ -23,23 +23,26 @@
       <div class="intro-actions">
         <a class="button primary" href="https://github.com/IamMikeHelsel/drift-cast/issues/new?template=feature-request.yml">Request a feature <span aria-hidden="true">↗</span></a>
         <a class="button secondary" href="https://github.com/IamMikeHelsel/drift-cast/issues/new?template=bug-report.yml">Report a bug ↗</a>
-        <a class="button secondary" href="https://github.com/IamMikeHelsel/drift-cast/blob/main/ROADMAP.md">Roadmap ↗</a>
-        <p>Posting and voting require a GitHub account. <br>Reading doesn’t.</p>
+        <p>Posting and voting require a GitHub account. Reading doesn’t.</p>
       </div>
+      <nav class="community-links" aria-label="Community">
+        <a class="quiet-link" href="https://github.com/IamMikeHelsel/drift-cast/discussions">GitHub Discussions ↗</a>
+        <a class="quiet-link" href="https://github.com/IamMikeHelsel/drift-cast/blob/main/ROADMAP.md">Roadmap ↗</a>
+      </nav>
     </section>
 
     <aside class="public-note">
       <span class="note-mark" aria-hidden="true">↗</span>
-      <p><strong>This is a public board.</strong> Keep personal information, account details, private feeds, and recordings out of requests. For private help, use <a href="https://drift.lab44.dev/privacy">support</a>.</p>
+      <p><strong>Issues and discussions are public.</strong> Keep personal information, account details, private feeds and recordings out of posts. For private help, <a href="https://drift.lab44.dev/privacy">contact support</a>.</p>
     </aside>
 
     <section class="board" id="requests" aria-labelledby="requests-title">
       <div class="section-heading">
-        <div><h2 id="requests-title">Feedback</h2><p>To vote, open a request on GitHub and add 👍 to its first post.</p></div>
+        <div><h2 id="requests-title">Feedback</h2><p>To vote, add 👍 to the original GitHub issue. Only reactions on that first post count.</p></div>
         <button class="button secondary" id="refresh" type="button">Refresh</button>
       </div>
-      <div class="controls" role="search" aria-label="Find a feature request">
-        <label class="search-field">Search requests<input id="search" type="search" placeholder="An idea or request number" autocomplete="off"></label>
+      <div class="controls" role="search" aria-label="Find a feature request or bug report">
+        <label class="search-field">Search requests<input id="search" type="search" placeholder="Title or issue number" autocomplete="off"></label>
         <label>Status<select id="status"><option value="all">All statuses</option><option value="new">New</option><option value="considering">Considering</option><option value="planned">Planned</option><option value="in-progress">In progress</option><option value="shipped">Shipped</option><option value="not-planned">Not planned</option><option value="closed">Closed</option><option value="unassigned">Not categorized</option></select></label>
         <label>Sort by<select id="sort"><option value="votes">Most votes</option><option value="newest">Newest first</option><option value="status">Status</option></select></label>
       </div>
@@ -47,14 +50,17 @@
       <p class="result-count" id="result-count" aria-live="polite"></p>
       <div class="issue-list" id="issue-list" aria-busy="true"></div>
       <div class="empty-state" id="empty-state" hidden>
-        <h3 id="empty-title">No requests yet</h3>
-        <p id="empty-copy">A useful idea starts with something you’d like to do. Share yours on GitHub.</p>
+        <h3 id="empty-title"></h3>
+        <p id="empty-copy"></p>
       </div>
       <p class="board-footnote">This view includes requests labelled <code>type:feature</code> or <code>type:bug</code> among up to 400 recent public issues. Statuses are curated by the maintainer; plans can change. Votes help inform decisions and don’t guarantee a feature or a delivery date.</p>
       <a class="quiet-link" href="https://github.com/IamMikeHelsel/drift-cast/issues">View all requests on GitHub ↗</a>
       <noscript><p class="load-notice">This board needs JavaScript to load requests. You can <a href="https://github.com/IamMikeHelsel/drift-cast/issues">read and submit requests directly on GitHub</a>.</p></noscript>
     </section>
   </main>
-  <footer class="wrap site-footer"><a href="https://drift.lab44.dev">Back to drift ↗</a><span>Public ideas. Thoughtful decisions.</span></footer>
+  <footer class="wrap site-footer">
+    <a href="https://drift.lab44.dev">Back to drift ↗</a>
+    <a href="mailto:mike@lab44.dev?subject=Sponsor%20drift">Sponsor drift by email ↗</a>
+  </footer>
 </body>
 </html>
