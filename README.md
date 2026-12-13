@@ -1,8 +1,12 @@
 # drift
 
-**A little room to listen.** drift is an independent podcast player for iPhone and iPad. Your queue, your pace. Listen without an account, and keep your library on your device.
+**A little room to listen.** drift is an independent podcast player for iPhone, iPad and the web. Listen without an account and keep your library on your device.
 
-[**Download on the App Store ↗**](https://apps.apple.com/us/app/drift-cast/id6813979565) · free to download · iOS and iPadOS 26 or later
+[**Try the 30-second demo ↗**](https://drift.lab44.dev/#try) · Save a line you almost missed and replay it from the transcript.
+
+- [Listen on the web](https://drift.lab44.dev/app/) in your browser, including on Android.
+- [Download on the App Store](https://apps.apple.com/us/app/drift-cast/id6813979565) for free on iOS and iPadOS 26 or later.
+- [Join the TestFlight beta](https://testflight.apple.com/join/TSD8pcFX) or [request an Android beta invite](https://drift.lab44.dev/#android).
 
 | | |
 | --- | --- |

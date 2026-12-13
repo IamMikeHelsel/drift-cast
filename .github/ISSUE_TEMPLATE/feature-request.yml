@@ -13,7 +13,7 @@ body:
     id: situation
     attributes:
       label: What would you like to do?
-      description: Describe the situation and what is difficult today.
+      description: Describe what gets in your way. If it matters, mention where you listen (web, iPhone, iPad or Android).
       placeholder: When I’m listening, I’d like to…
     validations:
       required: true

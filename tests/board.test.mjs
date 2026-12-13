@@ -126,10 +126,28 @@ test('unknown status labels cannot silently qualify delivery', () => {
   assert.equal(classifyStatus(['status:unknown'], 'open'), 'unassigned');
 });
 
+async function readPage(path) {
+  const page = await readFile(new URL('../' + path, import.meta.url), 'utf8');
+  const links = [...page.matchAll(/(?:href="|\]\()([^")]+)/g)].map(match => match[1]);
+  return {page, links};
+}
+
+test('the README and board link directly to the demo, web player and mobile options', async () => {
+  for (const path of ['index.html', 'README.md']) {
+    const {links} = await readPage(path);
+    for (const url of [
+      'https://drift.lab44.dev/#try',
+      'https://drift.lab44.dev/app/',
+      'https://apps.apple.com/us/app/drift-cast/id6813979565',
+      'https://testflight.apple.com/join/TSD8pcFX',
+      'https://drift.lab44.dev/#android',
+    ]) assert.ok(links.includes(url), path + ' missing ' + url);
+  }
+});
+
 test('public questions, private support and sponsorship have distinct destinations', async () => {
   for (const path of ['index.html', 'README.md', 'SUPPORT.md']) {
-    const page = await readFile(new URL('../' + path, import.meta.url), 'utf8');
-    const links = [...page.matchAll(/(?:href="|\]\()([^")]+)/g)].map(match => match[1]);
+    const {page, links} = await readPage(path);
     for (const url of [
       REPOSITORY_URL + '/issues/new?template=feature-request.yml',
       REPOSITORY_URL + '/issues/new?template=bug-report.yml',

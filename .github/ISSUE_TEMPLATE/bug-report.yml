@@ -23,13 +23,14 @@ body:
   - type: input
     id: version
     attributes:
-      label: App version and build
-      description: Find these under settings → about & support.
+      label: App version and build, if available
+      description: Check settings → about & support. Skip this for the web player or demo.
   - type: input
     id: device
     attributes:
-      label: Device model and iOS version
-      description: Do not include serial numbers or account information.
+      label: Where did this happen?
+      description: Include your device and OS version, plus the browser and version for the web player or demo. Leave out serial numbers and account details.
+      placeholder: Web player in Chrome on Android, iPhone app, iPad app, TestFlight…
   - type: checkboxes
     id: public
     attributes:
