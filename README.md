@@ -1,12 +1,13 @@
 # drift
 
-**A little room to listen.** drift is an independent podcast player for iPhone, iPad and the web. Listen without an account and keep your library on your device.
+**A little room to listen.** drift is an independent podcast player for iPhone, iPad and the web. The Android app is in closed beta. Listen without an account and keep your library on your device.
 
-[**Try the 30-second demo ↗**](https://drift.lab44.dev/#try) · Save a line you almost missed and replay it from the transcript.
+[**Try the 30-second demo ↗**](https://drift.lab44.dev/try) · Save a line you almost missed and replay it from the transcript.
 
-- [Listen on the web](https://drift.lab44.dev/app/) in your browser, including on Android.
-- [Download on the App Store](https://apps.apple.com/us/app/drift-cast/id6813979565) for free on iOS and iPadOS 26 or later.
-- [Join the TestFlight beta](https://testflight.apple.com/join/TSD8pcFX) or [request an Android beta invite](https://drift.lab44.dev/#android).
+- [Try the web beta](https://drift.lab44.dev/app/) in your browser, including on Android.
+- [Download on the App Store](https://apps.apple.com/us/app/drift-cast/id6813979565) for free on iOS and iPadOS 26 or later, or [join the TestFlight beta](https://testflight.apple.com/join/TSD8pcFX).
+- [Request an Android invite](https://drift.lab44.dev/android#invite) by email if you use a US Google Play account, have Android 15 or later and can stay in the test for 14 days. Please keep your email address off GitHub.
+- Already invited? [Join the Android test](https://drift.lab44.dev/android#join) with the Google Play account we invited.
 
 | | |
 | --- | --- |

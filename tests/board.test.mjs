@@ -136,13 +136,34 @@ test('the README and board link directly to the demo, web player and mobile opti
   for (const path of ['index.html', 'README.md']) {
     const {links} = await readPage(path);
     for (const url of [
-      'https://drift.lab44.dev/#try',
+      'https://drift.lab44.dev/try',
       'https://drift.lab44.dev/app/',
       'https://apps.apple.com/us/app/drift-cast/id6813979565',
       'https://testflight.apple.com/join/TSD8pcFX',
-      'https://drift.lab44.dev/#android',
+      'https://drift.lab44.dev/android#invite',
+      'https://drift.lab44.dev/android#join',
     ]) assert.ok(links.includes(url), path + ' missing ' + url);
   }
+});
+
+test('Android volunteers request privately and invited testers have a separate route', async () => {
+  const origin = 'https://drift.lab44.dev';
+  for (const path of ['index.html', 'README.md', 'SUPPORT.md', 'ROADMAP.md']) {
+    const {page, links} = await readPage(path);
+    for (const step of ['invite', 'join']) {
+      assert.equal(links.filter(link => link === origin + '/android#' + step).length, 1, path);
+    }
+    assert.ok(!links.includes(origin + '/#try') && !links.includes(origin + '/#android'), path);
+    assert.ok(!links.some(link => link.startsWith('https://play.google.com/')), path);
+    const text = page.replace(/<[^>]*>/g, '').replace(/\]\([^)]+\)/g, ']').replace(/\s+/g, ' ');
+    for (const requirement of [/closed (beta|test)/i, /US Google Play account/, /Android 15 or later/,
+      /14 days/, /already invited|join only if you’ve been invited/i, /email/i]) assert.match(text, requirement, path);
+  }
+  const {page} = await readPage('index.html');
+  const nav = page.match(/<nav [^>]*aria-label="Try drift"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+  assert.match(nav, /href="https:\/\/drift\.lab44\.dev\/android#invite"[^>]*>Request Android invite</);
+  assert.match(nav, /href="https:\/\/drift\.lab44\.dev\/android#join"[^>]*>Invited\? Join test</i);
+  assert.doesNotMatch(nav, /<input|<form|mailto:|<script/i);
 });
 
 test('public questions, private support and sponsorship have distinct destinations', async () => {
